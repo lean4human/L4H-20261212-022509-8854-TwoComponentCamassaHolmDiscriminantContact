@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $c\\in\\mathbb R[\\lambda]$ be monic of degree six with six distinct real roots, and let $m(\\lambda)=\\lambda^2+1$. On $T^*\\mathbb R^2$, use the canonical coordinates $(w,z,p_1,p_2)$ and set\n$$\nM=\\begin{pmatrix}-w&1\\\\-z&0\\end{pmatrix},\\qquad\nc(M)(M^2+I)^{-1}=g_1 M+g_2 I.\n$$\nThe potential is defined on $(1-z)^2+w^2\\ne 0$. The two commuting integrals are",
+      "id": "rational_potential",
+      "lean_fragment": "  ∀ roots : Fin 6 → ℝ, Function.Injective roots →\n  let Phase := (ℝ × ℝ) × (ℝ × ℝ)\n  let c : ℝ → ℝ := fun x => (List.ofFn roots).foldl (fun s r => s * (x - r)) 1\n  let q : ℝ → ℝ := fun x => c x / (x ^ 2 + 1)\n  let denominator := fun a d : ℝ => (a ^ 2 + d + 1) ^ 2 - 4 * a ^ 2 * d\n  let reducedPotential : ℝ → ℝ → ℝ × ℝ := fun a d =>\n    let numerator := (List.ofFn roots).foldl\n      (fun (s : ℝ × ℝ) r => (s.1 * (a - r) + d * s.2, s.1 + (a - r) * s.2)) (1, 0)\n    let m := a ^ 2 + d + 1\n    let det := denominator a d\n    ((m * numerator.1 - 2 * a * d * numerator.2) / det,\n      (m * numerator.2 - 2 * a * numerator.1) / det)\n  let potential : ℝ → ℝ → ℝ := fun a d => (reducedPotential a d).2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use canonical coordinates\n$$\na=-\\frac w2,\\qquad d=\\frac{w^2}{4}-z,\\qquad\n\\pi=-2p_1+2ap_2,\\qquad \\rho=-p_2.\n$$\nSet $Q(x)=c(x)/(x^2+1)$, and denote the values of $a,\\pi,\\rho$ at contact by $a_*,\\pi_*,\\rho_*$. The classification to establish is the following. Write the leading term in the form $d(T+s)=K s^k+o(s^k)$ with $K\\ne 0$.\n\n- For $\\pi_*\\ne 0$, the order is $k=1$ and $K=\\pi_*/2$.\n- For $\\pi_*=0$, let $r$ be the least integer in $\\{2,\\dots,6\\}$ for which $Q^{(r)}(a_*)\\ne 0$. Establish that this integer exists. If $r=2$ or $\\rho_*\\ne 0$, then\n  $$\n  k=r,\\qquad K=-\\frac{Q^{(r)}(a_*)}{2r!}\\left(\\frac{\\rho_*}{2}\\right)^{r-2}.\n  $$\n  For $r=2$ the power of exponent zero equals one.\n- For $\\pi_*=\\rho_*=0$ and $r=3$, the order is $k=4$ and $K=Q^{(3)}(a_*)^2/576$.\n- For $\\pi_*=\\rho_*=0$ and $r\\ge 4$, the phase trajectory is stationary near $T$.\n\nSince $w^2-4z=4d$, an odd order gives a crossing. At an even order the sign of $K$ determines the side of the curve occupied on both sides of the contact time.\n\n## Source or original work\n\nAlexey V. Bolsinov, Andrey Yu. Konyaev, and Vladimir S. Matveev, Research problems on relations of Integrable Systems, Liouville Foliations, and Nijenhuis Geometry, first arXiv version, Page 34, Section Four point Five, Problem Twenty-Five, second sentence, on trajectories reaching the discriminant curve.\n\n## Definitions and assumptions\n\nLet $c\\in\\mathbb R[\\lambda]$ be monic of degree six with six distinct real roots, and let $m(\\lambda)=\\lambda^2+1$. On $T^*\\mathbb R^2$, use the canonical coordinates $(w,z,p_1,p_2)$ and set\n$$\nM=\\begin{pmatrix}-w&1\\\\-z&0\\end{pmatrix},\\qquad\nc(M)(M^2+I)^{-1}=g_1 M+g_2 I.\n$$\nThe potential is defined on $(1-z)^2+w^2\\ne 0$. The two commuting integrals are\n$$\nh=p_1p_2+\\frac{w}{2}p_2^2+g_1,\\qquad\nf=\\frac{-p_1^2-2wp_1p_2+(z-w^2)p_2^2}{2}-g_2.\n$$\nUse the Hamiltonian flow of $h$ in its original time. Its real-eigenvalue region is $w^2-4z\\ge 0$. The contact curve is the entire locus $w^2-4z=0$.",
+      "id": "canonical_coordinates_integrals_and_field",
+      "lean_fragment": "  let h : Phase → ℝ := fun s => s.2.1 * s.2.2 / 2 + potential s.1.1 s.1.2\n  let f : Phase → ℝ := fun s =>\n    s.1.1 * h s - s.2.1 ^ 2 / 8 - s.1.2 * s.2.2 ^ 2 / 2 -\n      (reducedPotential s.1.1 s.1.2).1\n  let vectorField : Phase → Phase := fun s =>\n    let a := s.1.1\n    let d := s.1.2\n    let u := s.2.1\n    let v := s.2.2\n    ((v / 2, u / 2), (-(deriv (fun x => potential x d) a),\n      -(deriv (fun y => potential a y) d)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "What happens when a trajectory of the real reduction reaches the discriminant curve? Classify the local behavior at every point of phase space above that curve. For any solution in the real-eigenvalue region whose configuration tends to a point of the curve at a finite forward endpoint $T$, show that it has a unique two-sided Hamiltonian continuation as a germ at $T$, with the same values of $h$ and $f$. For each initial phase point on the curve, prove local existence and uniqueness with the same conservation law. Give the first nonzero term of the discriminant along each nonstationary germ and identify the stationary cases.",
+      "id": "local_germ_and_levels",
+      "lean_fragment": "  let contactGerm : (ℝ → Phase) → ℝ → Prop := fun path T =>\n    solvesNear path T ∧\n    (∀ other : ℝ → Phase, solvesNear other T → other T = path T →\n      Filter.EventuallyEq (nhds T) other path) ∧\n    contact path T ∧\n    Filter.Eventually (fun t => h (path t) = h (path T) ∧ f (path t) = f (path T)) (nhds T)\n  (∀ T a u v : ℝ, ∃ path : ℝ → Phase, path T = ((a, 0), (u, v)) ∧ contactGerm path T) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "What happens when a trajectory of the real reduction reaches the discriminant curve? Classify the local behavior at every point of phase space above that curve. For any solution in the real-eigenvalue region whose configuration tends to a point of the curve at a finite forward endpoint $T$, show that it has a unique two-sided Hamiltonian continuation as a germ at $T$, with the same values of $h$ and $f$. For each initial phase point on the curve, prove local existence and uniqueness with the same conservation law. Give the first nonzero term of the discriminant along each nonstationary germ and identify the stationary cases.",
+      "id": "incoming_continuation",
+      "lean_fragment": "  (∀ T a radius : ℝ, 0 < radius → ∀ incoming : ℝ → Phase,\n    solvesOn incoming (Set.Ioo (T - radius) T) →\n    (∀ t ∈ Set.Ioo (T - radius) T, 0 ≤ (incoming t).1.2) →\n    Filter.Tendsto (fun t => (incoming t).1) (nhdsWithin T (Set.Iio T)) (nhds (a, 0)) →\n    ∃ extension : ℝ → Phase, (extension T).1 = (a, 0) ∧ contactGerm extension T ∧\n      Filter.EventuallyEq (nhdsWithin T (Set.Iio T)) incoming extension ∧\n      ∀ other : ℝ → Phase, solvesNear other T →\n        Filter.EventuallyEq (nhdsWithin T (Set.Iio T)) incoming other →\n        Filter.EventuallyEq (nhds T) other extension)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $Q(x)=c(x)/(x^2+1)$, and denote the values of $a,\\pi,\\rho$ at contact by $a_*,\\pi_*,\\rho_*$. The classification to establish is the following. Write the leading term in the form $d(T+s)=K s^k+o(s^k)$ with $K\\ne 0$.\n\n- For $\\pi_*\\ne 0$, the order is $k=1$ and $K=\\pi_*/2$.\n- For $\\pi_*=0$, let $r$ be the least integer in $\\{2,\\dots,6\\}$ for which $Q^{(r)}(a_*)\\ne 0$. Establish that this integer exists. If $r=2$ or $\\rho_*\\ne 0$, then\n  $$\n  k=r,\\qquad K=-\\frac{Q^{(r)}(a_*)}{2r!}\\left(\\frac{\\rho_*}{2}\\right)^{r-2}.\n  $$\n  For $r=2$ the power of exponent zero equals one.\n- For $\\pi_*=\\rho_*=0$ and $r=3$, the order is $k=4$ and $K=Q^{(3)}(a_*)^2/576$.\n- For $\\pi_*=\\rho_*=0$ and $r\\ge 4$, the phase trajectory is stationary near $T$.\n\nSince $w^2-4z=4d$, an odd order gives a crossing. At an even order the sign of $K$ determines the side of the curve occupied on both sides of the contact time.",
+      "id": "leading_term_crossing_and_transverse",
+      "lean_fragment": "  let leadingTerm : (ℝ → Phase) → ℝ → ℕ → ℝ → Prop := fun path T order coefficient =>\n    coefficient ≠ 0 ∧\n    Filter.Tendsto (fun t : ℝ => (path (T + t)).1.2 / t ^ order)\n      (nhdsWithin (0 : ℝ) ({0}ᶜ : Set ℝ)) (nhds coefficient)\n  let contact : (ℝ → Phase) → ℝ → Prop := fun path T =>\n    let a := (path T).1.1\n    let u := (path T).2.1\n    let v := (path T).2.2\n    (u ≠ 0 ∧ leadingTerm path T 1 (u / 2)) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For $\\pi_*=0$, let $r$ be the least integer in $\\{2,\\dots,6\\}$ for which $Q^{(r)}(a_*)\\ne 0$. Establish that this integer exists. If $r=2$ or $\\rho_*\\ne 0$, then\n  $$\n  k=r,\\qquad K=-\\frac{Q^{(r)}(a_*)}{2r!}\\left(\\frac{\\rho_*}{2}\\right)^{r-2}.\n  $$\n  For $r=2$ the power of exponent zero equals one.",
+      "id": "least_derivative_and_general_coefficient",
+      "lean_fragment": "    (u = 0 ∧ ∃ r : ℕ, 2 ≤ r ∧ r ≤ 6 ∧\n      (∀ j : ℕ, 2 ≤ j → j < r → iteratedDeriv j q a = 0) ∧\n      iteratedDeriv r q a ≠ 0 ∧\n      (((r = 2 ∨ v ≠ 0) ∧ leadingTerm path T r\n          (-(iteratedDeriv r q a) * (v / 2) ^ (r - 2) / (2 * (Nat.factorial r : ℝ)))) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For $\\pi_*=\\rho_*=0$ and $r=3$, the order is $k=4$ and $K=Q^{(3)}(a_*)^2/576$.",
+      "id": "quartic_contact",
+      "lean_fragment": "        (v = 0 ∧ r = 3 ∧ leadingTerm path T 4 ((iteratedDeriv 3 q a) ^ 2 / 576)) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For $\\pi_*=\\rho_*=0$ and $r\\ge 4$, the phase trajectory is stationary near $T$.",
+      "id": "stationary_contact",
+      "lean_fragment": "        (v = 0 ∧ 4 ≤ r ∧ Filter.EventuallyEq (nhds T) path (fun _ => path T))))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e2854abdc00aa1528d14a025ca4bf9fa4814b830",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks for the unique local phase germ, conservation of both integrals, exact contact orders and leading coefficients in the original Hamiltonian time, and the stationary cases.",
+      "credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev and Vladimir S. Matveev pose the contact question and give the companion Hamiltonian, rational potential and separated velocity equations. The frozen contact classification is a proposed answer to their question.",
+      "motivation": "The separating eigenvalues coincide on the discriminant curve, where the separated speed formulas become singular. The companion coordinates allow one to ask how the original Hamiltonian trajectory reaches the curve and where it continues.",
+      "statement": "What happens when a trajectory of the real reduction reaches the discriminant curve? Classify the local behavior at every point of phase space above that curve. For any solution in the real-eigenvalue region whose configuration tends to a point of the curve at a finite forward endpoint $T$, show that it has a unique two-sided Hamiltonian continuation as a germ at $T$, with the same values of $h$ and $f$. For each initial phase point on the curve, prove local existence and uniqueness with the same conservation law. Give the first nonzero term of the discriminant along each nonstationary germ and identify the stationary cases.\n\nUse canonical coordinates\n$$\na=-\\frac w2,\\qquad d=\\frac{w^2}{4}-z,\\qquad\n\\pi=-2p_1+2ap_2,\\qquad \\rho=-p_2.\n$$\nSet $Q(x)=c(x)/(x^2+1)$, and denote the values of $a,\\pi,\\rho$ at contact by $a_*,\\pi_*,\\rho_*$. The classification to establish is the following. Write the leading term in the form $d(T+s)=K s^k+o(s^k)$ with $K\\ne 0$.\n\n- For $\\pi_*\\ne 0$, the order is $k=1$ and $K=\\pi_*/2$.\n- For $\\pi_*=0$, let $r$ be the least integer in $\\{2,\\dots,6\\}$ for which $Q^{(r)}(a_*)\\ne 0$. Establish that this integer exists. If $r=2$ or $\\rho_*\\ne 0$, then\n  $$\n  k=r,\\qquad K=-\\frac{Q^{(r)}(a_*)}{2r!}\\left(\\frac{\\rho_*}{2}\\right)^{r-2}.\n  $$\n  For $r=2$ the power of exponent zero equals one.\n- For $\\pi_*=\\rho_*=0$ and $r=3$, the order is $k=4$ and $K=Q^{(3)}(a_*)^2/576$.\n- For $\\pi_*=\\rho_*=0$ and $r\\ge 4$, the phase trajectory is stationary near $T$.\n\nSince $w^2-4z=4d$, an odd order gives a crossing. At an even order the sign of $K$ determines the side of the curve occupied on both sides of the contact time.",
+      "title": "Discriminant contact in the two-component Camassa–Holm reduction"
+    },
+    "zh": {
+      "contribution": "冻结命题要求证明局部相轨线解芽的存在唯一性与两个积分的守恒，并在原始哈密顿时间中给出接触阶数、首项系数和驻定判据。",
+      "credit": "阿列克谢·博尔西诺夫、安德烈·科尼亚耶夫和弗拉基米尔·马特维耶夫提出接触问题，给出伴随矩阵哈密顿量、有理势和分离速度方程。冻结命题中的接触分类是对该问题的待证回答。",
+      "motivation": "两个分离特征值在判别式曲线上重合，此时分离速度公式出现奇性。伴随矩阵坐标允许直接研究原始哈密顿轨线如何接触曲线及其接触后的走向。",
+      "statement": "实区约化的轨线到达判别式曲线时会发生什么？分类判别式曲线上方每个相点的局部行为。任取实特征值区域内的一条解，若它在有限的正向时间端点 $T$ 的构型趋于曲线上一点，证明它在 $T$ 处有唯一的双侧哈密顿解芽延拓，且保持 $h$ 和 $f$ 的值。对曲线上方每个初始相点，证明局部解芽的存在性、唯一性以及同样的守恒关系。给出每个非驻定解芽的判别式首个非零项，并判定驻定情形。\n\n采用正则坐标\n$$\na=-\\frac w2,\\qquad d=\\frac{w^2}{4}-z,\\qquad\n\\pi=-2p_1+2ap_2,\\qquad \\rho=-p_2.\n$$\n令 $Q(x)=c(x)/(x^2+1)$，并用 $a_*,\\pi_*,\\rho_*$ 表示接触时 $a,\\pi,\\rho$ 的值。所求分类如下。将首项写成 $d(T+s)=K s^k+o(s^k)$，其中 $K\\ne 0$。\n\n- 若 $\\pi_*\\ne 0$，则 $k=1$ 且 $K=\\pi_*/2$。\n- 若 $\\pi_*=0$，令 $r$ 为 $\\{2,\\dots,6\\}$ 中使 $Q^{(r)}(a_*)\\ne 0$ 的最小整数，并证明该整数存在。若 $r=2$ 或 $\\rho_*\\ne 0$，则\n  $$\n  k=r,\\qquad K=-\\frac{Q^{(r)}(a_*)}{2r!}\\left(\\frac{\\rho_*}{2}\\right)^{r-2}.\n  $$\n  当 $r=2$ 时，零次幂取一。\n- 若 $\\pi_*=\\rho_*=0$ 且 $r=3$，则 $k=4$ 且 $K=Q^{(3)}(a_*)^2/576$。\n- 若 $\\pi_*=\\rho_*=0$ 且 $r\\ge 4$，则相轨线在 $T$ 附近驻定。\n\n由于 $w^2-4z=4d$，奇数阶接触时轨线穿越曲线，偶数阶接触时由 $K$ 的符号确定接触前后轨线所在的同一侧。",
+      "title": "双分量 Camassa–Holm 约化中轨线与判别式曲线的接触"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-022509-8854-TwoComponentCamassaHolmDiscriminantContact",
+  "review_scope": {
+    "boundary_cases": "Zero first momentum is included. At zero second momentum the statement includes the second-order, fourth-order and stationary alternatives. The pole of the rational potential is outside the contact curve.",
+    "correspondence": {
+      "conclusion": "The original Hamiltonian germ exists uniquely and conserves both integrals. Every specified incoming germ continues uniquely. Each contact has the stated first nonzero normal term or an eventually constant phase trajectory.",
+      "correspondence": "The determinant and the Hamilton equations match after the canonical change. The punctured two-sided ratio records the exact leading coefficient and yields the side of contact by parity. Left agreement preserves the incoming levels.",
+      "definitions": "The cotangent lift of the configuration change puts the discriminant at four times the new normal coordinate. Reducing the rational potential in the companion algebra gives its two coefficients and the transformed integrals.",
+      "hypotheses": "The potential numerator ranges over real monic sextics with six distinct real roots. An incoming solution in the closed real-eigenvalue region has a finite forward endpoint and a configuration limit on the curve. For the contact initial-value problem the momenta are arbitrary.",
+      "reviewer": "site-review-pnIeWqb7h0OlvpG3Ah1GZLV9x_iq6ldvBWU72ZZ-ZcA",
+      "scope": "The frozen target addresses the independently worded contact question. The first sentence of Problem Twenty-Five asks about system-wide singularities and bifurcations, and the later numbered questions concern explicit solutions, the complex region or reconstruction.",
+      "source_statement": "The second sentence of Problem Twenty-Five on page thirty-four of the first arXiv version asks what happens when a solution of the real reduction reaches the discriminant curve."
+    },
+    "dependencies": "The mathematical definitions come from pages twenty-seven, twenty-eight and thirty-four. The frozen Lean statement uses Mathlib real derivatives, filters and algebra. The archived lower-zero reflection proof pertains to Problem Sixteen.",
+    "domains": "Time, positions and momenta are real. The two-sided germ uses the real cotangent phase space on the domain of the rational potential. A negative discriminant gives nonreal separation eigenvalues.",
+    "nonvacuity": "Six distinct real roots can be chosen and the determinant is positive at every point on the contact curve. Nonzero first momentum permits a transverse approach from the real region.",
+    "preparer": "site-publication-e2854abdc00aa1528d14a025ca4bf9fa4814b830",
+    "reviewer": "site-review-pnIeWqb7h0OlvpG3Ah1GZLV9x_iq6ldvBWU72ZZ-ZcA",
+    "source_sha256": "ce33729b36f4b7411464949ade05ed57cbfb372a126b99373f31e589fc05c9ab",
+    "target_digest": "de8111245bd6cc25f40ae6632a55ed395e605d2cc25decc536e0c59bb11cd491"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "Page 34, Section Four point Five, Problem Twenty-Five, second sentence, on trajectories reaching the discriminant curve",
+    "path": "README.md",
+    "prior_credit": "Bolsinov, Konyaev, and Matveev pose the contact question and give the companion Hamiltonian, the rational potential, and the separated velocity equations.",
+    "revision": "e2854abdc00aa1528d14a025ca4bf9fa4814b830",
+    "sha256": "ce33729b36f4b7411464949ade05ed57cbfb372a126b99373f31e589fc05c9ab"
+  },
+  "source_digest": "ce33729b36f4b7411464949ade05ed57cbfb372a126b99373f31e589fc05c9ab",
+  "sources": {
+    "README.md": {
+      "sha256": "ce33729b36f4b7411464949ade05ed57cbfb372a126b99373f31e589fc05c9ab"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ roots : Fin 6 → ℝ, Function.Injective roots →\n  let Phase := (ℝ × ℝ) × (ℝ × ℝ)\n  let c : ℝ → ℝ := fun x => (List.ofFn roots).foldl (fun s r => s * (x - r)) 1\n  let q : ℝ → ℝ := fun x => c x / (x ^ 2 + 1)\n  let denominator := fun a d : ℝ => (a ^ 2 + d + 1) ^ 2 - 4 * a ^ 2 * d\n  let reducedPotential : ℝ → ℝ → ℝ × ℝ := fun a d =>\n    let numerator := (List.ofFn roots).foldl\n      (fun (s : ℝ × ℝ) r => (s.1 * (a - r) + d * s.2, s.1 + (a - r) * s.2)) (1, 0)\n    let m := a ^ 2 + d + 1\n    let det := denominator a d\n    ((m * numerator.1 - 2 * a * d * numerator.2) / det,\n      (m * numerator.2 - 2 * a * numerator.1) / det)\n  let potential : ℝ → ℝ → ℝ := fun a d => (reducedPotential a d).2\n  let h : Phase → ℝ := fun s => s.2.1 * s.2.2 / 2 + potential s.1.1 s.1.2\n  let f : Phase → ℝ := fun s =>\n    s.1.1 * h s - s.2.1 ^ 2 / 8 - s.1.2 * s.2.2 ^ 2 / 2 -\n      (reducedPotential s.1.1 s.1.2).1\n  let vectorField : Phase → Phase := fun s =>\n    let a := s.1.1\n    let d := s.1.2\n    let u := s.2.1\n    let v := s.2.2\n    ((v / 2, u / 2), (-(deriv (fun x => potential x d) a),\n      -(deriv (fun y => potential a y) d)))\n  let solvesOn : (ℝ → Phase) → Set ℝ → Prop := fun path times =>\n    ∀ t ∈ times, denominator (path t).1.1 (path t).1.2 ≠ 0 ∧\n      HasDerivAt path (vectorField (path t)) t\n  let solvesNear : (ℝ → Phase) → ℝ → Prop := fun path T =>\n    ∃ radius : ℝ, 0 < radius ∧ solvesOn path (Set.Ioo (T - radius) (T + radius))\n  let leadingTerm : (ℝ → Phase) → ℝ → ℕ → ℝ → Prop := fun path T order coefficient =>\n    coefficient ≠ 0 ∧\n    Filter.Tendsto (fun t : ℝ => (path (T + t)).1.2 / t ^ order)\n      (nhdsWithin (0 : ℝ) ({0}ᶜ : Set ℝ)) (nhds coefficient)\n  let contact : (ℝ → Phase) → ℝ → Prop := fun path T =>\n    let a := (path T).1.1\n    let u := (path T).2.1\n    let v := (path T).2.2\n    (u ≠ 0 ∧ leadingTerm path T 1 (u / 2)) ∨\n    (u = 0 ∧ ∃ r : ℕ, 2 ≤ r ∧ r ≤ 6 ∧\n      (∀ j : ℕ, 2 ≤ j → j < r → iteratedDeriv j q a = 0) ∧\n      iteratedDeriv r q a ≠ 0 ∧\n      (((r = 2 ∨ v ≠ 0) ∧ leadingTerm path T r\n          (-(iteratedDeriv r q a) * (v / 2) ^ (r - 2) / (2 * (Nat.factorial r : ℝ)))) ∨\n        (v = 0 ∧ r = 3 ∧ leadingTerm path T 4 ((iteratedDeriv 3 q a) ^ 2 / 576)) ∨\n        (v = 0 ∧ 4 ≤ r ∧ Filter.EventuallyEq (nhds T) path (fun _ => path T))))\n  let contactGerm : (ℝ → Phase) → ℝ → Prop := fun path T =>\n    solvesNear path T ∧\n    (∀ other : ℝ → Phase, solvesNear other T → other T = path T →\n      Filter.EventuallyEq (nhds T) other path) ∧\n    contact path T ∧\n    Filter.Eventually (fun t => h (path t) = h (path T) ∧ f (path t) = f (path T)) (nhds T)\n  (∀ T a u v : ℝ, ∃ path : ℝ → Phase, path T = ((a, 0), (u, v)) ∧ contactGerm path T) ∧\n  (∀ T a radius : ℝ, 0 < radius → ∀ incoming : ℝ → Phase,\n    solvesOn incoming (Set.Ioo (T - radius) T) →\n    (∀ t ∈ Set.Ioo (T - radius) T, 0 ≤ (incoming t).1.2) →\n    Filter.Tendsto (fun t => (incoming t).1) (nhdsWithin T (Set.Iio T)) (nhds (a, 0)) →\n    ∃ extension : ℝ → Phase, (extension T).1 = (a, 0) ∧ contactGerm extension T ∧\n      Filter.EventuallyEq (nhdsWithin T (Set.Iio T)) incoming extension ∧\n      ∀ other : ℝ → Phase, solvesNear other T →\n        Filter.EventuallyEq (nhdsWithin T (Set.Iio T)) incoming other →\n        Filter.EventuallyEq (nhds T) other extension)\n",
+    "state": "preparing",
+    "target_digest": "de8111245bd6cc25f40ae6632a55ed395e605d2cc25decc536e0c59bb11cd491"
+  },
+  "target_id": "proposition"
+}
