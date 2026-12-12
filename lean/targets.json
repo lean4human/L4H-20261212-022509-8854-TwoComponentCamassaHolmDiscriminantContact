@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-022509-8854-TwoComponentCamassaHolmDiscriminantContact",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "What happens when a trajectory of the real reduction reaches the discriminant curve? Classify the local behavior at every point of phase space above that curve. For any solution in the real-eigenvalue region whose configuration tends to a point of the curve at a finite forward endpoint $T$, show that it has a unique two-sided Hamiltonian continuation as a germ at $T$, with the same values of $h$ and $f$. For each initial phase point on the curve, prove local existence and uniqueness with the same conservation law. Give the first nonzero term of the discriminant along each nonstationary germ and identify the stationary cases.\n\nUse canonical coordinates\n$$\na=-\\frac w2,\\qquad d=\\frac{w^2}{4}-z,\\qquad\n\\pi=-2p_1+2ap_2,\\qquad \\rho=-p_2.\n$$\nSet $Q(x)=c(x)/(x^2+1)$, and denote the values of $a,\\pi,\\rho$ at contact by $a_*,\\pi_*,\\rho_*$. The classification to establish is the following. Write the leading term in the form $d(T+s)=K s^k+o(s^k)$ with $K\\ne 0$.\n\n- For $\\pi_*\\ne 0$, the order is $k=1$ and $K=\\pi_*/2$.\n- For $\\pi_*=0$, let $r$ be the least integer in $\\{2,\\dots,6\\}$ for which $Q^{(r)}(a_*)\\ne 0$. Establish that this integer exists. If $r=2$ or $\\rho_*\\ne 0$, then\n  $$\n  k=r,\\qquad K=-\\frac{Q^{(r)}(a_*)}{2r!}\\left(\\frac{\\rho_*}{2}\\right)^{r-2}.\n  $$\n  For $r=2$ the power of exponent zero equals one.\n- For $\\pi_*=\\rho_*=0$ and $r=3$, the order is $k=4$ and $K=Q^{(3)}(a_*)^2/576$.\n- For $\\pi_*=\\rho_*=0$ and $r\\ge 4$, the phase trajectory is stationary near $T$.\n\nSince $w^2-4z=4d$, an odd order gives a crossing. At an even order the sign of $K$ determines the side of the curve occupied on both sides of the contact time.",
+          "title": "Discriminant contact in the two-component Camassa–Holm reduction",
+          "value": "The contact law specifies how the original Hamiltonian trajectory continues through a collision of the two separation eigenvalues and determines the side of the discriminant on either side of the contact time."
+        },
+        "zh": {
+          "statement": "实区约化的轨线到达判别式曲线时会发生什么？分类判别式曲线上方每个相点的局部行为。任取实特征值区域内的一条解，若它在有限的正向时间端点 $T$ 的构型趋于曲线上一点，证明它在 $T$ 处有唯一的双侧哈密顿解芽延拓，且保持 $h$ 和 $f$ 的值。对曲线上方每个初始相点，证明局部解芽的存在性、唯一性以及同样的守恒关系。给出每个非驻定解芽的判别式首个非零项，并判定驻定情形。\n\n采用正则坐标\n$$\na=-\\frac w2,\\qquad d=\\frac{w^2}{4}-z,\\qquad\n\\pi=-2p_1+2ap_2,\\qquad \\rho=-p_2.\n$$\n令 $Q(x)=c(x)/(x^2+1)$，并用 $a_*,\\pi_*,\\rho_*$ 表示接触时 $a,\\pi,\\rho$ 的值。所求分类如下。将首项写成 $d(T+s)=K s^k+o(s^k)$，其中 $K\\ne 0$。\n\n- 若 $\\pi_*\\ne 0$，则 $k=1$ 且 $K=\\pi_*/2$。\n- 若 $\\pi_*=0$，令 $r$ 为 $\\{2,\\dots,6\\}$ 中使 $Q^{(r)}(a_*)\\ne 0$ 的最小整数，并证明该整数存在。若 $r=2$ 或 $\\rho_*\\ne 0$，则\n  $$\n  k=r,\\qquad K=-\\frac{Q^{(r)}(a_*)}{2r!}\\left(\\frac{\\rho_*}{2}\\right)^{r-2}.\n  $$\n  当 $r=2$ 时，零次幂取一。\n- 若 $\\pi_*=\\rho_*=0$ 且 $r=3$，则 $k=4$ 且 $K=Q^{(3)}(a_*)^2/576$。\n- 若 $\\pi_*=\\rho_*=0$ 且 $r\\ge 4$，则相轨线在 $T$ 附近驻定。\n\n由于 $w^2-4z=4d$，奇数阶接触时轨线穿越曲线，偶数阶接触时由 $K$ 的符号确定接触前后轨线所在的同一侧。",
+          "title": "双分量 Camassa–Holm 约化中轨线与判别式曲线的接触",
+          "value": "接触分类刻画两个分离特征值重合时原始哈密顿轨线的延拓，并判定接触时刻前后轨线位于判别式曲线的哪一侧。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexey V. Bolsinov",
+          "Andrey Yu. Konyaev",
+          "Vladimir S. Matveev"
+        ],
+        "locator": "Page 34, Section Four point Five, Problem Twenty-Five, second sentence, on trajectories reaching the discriminant curve",
+        "path": "README.md",
+        "prior_credit": "Bolsinov, Konyaev, and Matveev pose the contact question and give the companion Hamiltonian, the rational potential, and the separated velocity equations.",
+        "revision": "e2854abdc00aa1528d14a025ca4bf9fa4814b830",
+        "sha256": "ce33729b36f4b7411464949ade05ed57cbfb372a126b99373f31e589fc05c9ab"
+      },
+      "state": "preparing",
+      "target_digest": "de8111245bd6cc25f40ae6632a55ed395e605d2cc25decc536e0c59bb11cd491"
+    }
+  }
 }
