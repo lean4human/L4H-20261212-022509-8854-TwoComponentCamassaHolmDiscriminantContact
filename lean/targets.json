@@ -24,6 +24,30 @@
           "value": "接触分类刻画两个分离特征值重合时原始哈密顿轨线的延拓，并判定接触时刻前后轨线位于判别式曲线的哪一侧。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero first momentum is included. At zero second momentum the statement includes the second-order, fourth-order and stationary alternatives. The pole of the rational potential is outside the contact curve.",
+        "correspondence": {
+          "conclusion": "The original Hamiltonian germ exists uniquely and conserves both integrals. Every specified incoming germ continues uniquely. Each contact has the stated first nonzero normal term or an eventually constant phase trajectory.",
+          "correspondence": "The determinant and the Hamilton equations match after the canonical change. The punctured two-sided ratio records the exact leading coefficient and yields the side of contact by parity. Left agreement preserves the incoming levels.",
+          "definitions": "The cotangent lift of the configuration change puts the discriminant at four times the new normal coordinate. Reducing the rational potential in the companion algebra gives its two coefficients and the transformed integrals.",
+          "hypotheses": "The potential numerator ranges over real monic sextics with six distinct real roots. An incoming solution in the closed real-eigenvalue region has a finite forward endpoint and a configuration limit on the curve. For the contact initial-value problem the momenta are arbitrary.",
+          "reviewer": "site-review-pnIeWqb7h0OlvpG3Ah1GZLV9x_iq6ldvBWU72ZZ-ZcA",
+          "scope": "The frozen target addresses the independently worded contact question. The first sentence of Problem Twenty-Five asks about system-wide singularities and bifurcations, and the later numbered questions concern explicit solutions, the complex region or reconstruction.",
+          "source_statement": "The second sentence of Problem Twenty-Five on page thirty-four of the first arXiv version asks what happens when a solution of the real reduction reaches the discriminant curve."
+        },
+        "dependencies": "The mathematical definitions come from pages twenty-seven, twenty-eight and thirty-four. The frozen Lean statement uses Mathlib real derivatives, filters and algebra. The archived lower-zero reflection proof pertains to Problem Sixteen.",
+        "domains": "Time, positions and momenta are real. The two-sided germ uses the real cotangent phase space on the domain of the rational potential. A negative discriminant gives nonreal separation eigenvalues.",
+        "evidence": {
+          "audit_sha256": "caef199276ca397606cac63e6862b032cb99d0c00b76af485792ba5f7d1aaba3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "34ff54fee0b24f4ad78479bd8f502271f2a1120ae7a7b195370437891b729fb4"
+        },
+        "nonvacuity": "Six distinct real roots can be chosen and the determinant is positive at every point on the contact curve. Nonzero first momentum permits a transverse approach from the real region.",
+        "preparer": "site-publication-e2854abdc00aa1528d14a025ca4bf9fa4814b830",
+        "reviewer": "site-review-pnIeWqb7h0OlvpG3Ah1GZLV9x_iq6ldvBWU72ZZ-ZcA",
+        "source_sha256": "ce33729b36f4b7411464949ade05ed57cbfb372a126b99373f31e589fc05c9ab",
+        "target_digest": "de8111245bd6cc25f40ae6632a55ed395e605d2cc25decc536e0c59bb11cd491"
+      },
       "source": {
         "authors": [
           "Alexey V. Bolsinov",
@@ -36,7 +60,7 @@
         "revision": "e2854abdc00aa1528d14a025ca4bf9fa4814b830",
         "sha256": "ce33729b36f4b7411464949ade05ed57cbfb372a126b99373f31e589fc05c9ab"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "de8111245bd6cc25f40ae6632a55ed395e605d2cc25decc536e0c59bb11cd491"
     }
   }

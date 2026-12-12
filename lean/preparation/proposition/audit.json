@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The determinant is the sum of the square of one minus the original second coordinate and the square of the original first coordinate. On the curve it is the square of one plus the square of the repeated root.",
+      "clause": "rational_potential",
+      "conclusion": "The linear remainder coefficient is the first potential coefficient. The constant coefficient is the second potential coefficient plus the product of the first with the repeated-root coordinate.",
+      "definitions": "The companion matrix minus the repeated-root coordinate has square equal to the normal coordinate times the identity. The folded pair is the product representation in this basis.",
+      "dependencies": "Pages twenty-seven and twenty-eight give the companion identity and degree rule. Page thirty-four specializes the denominator and the root hypothesis.",
+      "hypotheses": "The fifth subsection prescribes the scalar quadratic denominator and the six distinct real roots. The rational matrix inverse is used on the set with nonzero determinant.",
+      "nonvacuity": "For example, six successive integers give distinct real roots and the determinant is positive at every point over the contact curve.",
+      "quantifiers": "Injective real six-tuples range over all admissible six-element root sets, with the tuple order immaterial to the product.",
+      "scope_and_credit": "Bolsinov, Konyaev and Matveev supply the rational matrix potential. The frozen pair representation preserves that potential at repeated eigenvalues.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The transformation remains invertible at coinciding eigenvalues and at zero momenta, since it uses polynomial configuration coordinates and a nonsingular cotangent lift.",
+      "clause": "canonical_coordinates_integrals_and_field",
+      "conclusion": "The second integral is the contact coordinate times the first integral minus the displayed quadratic terms and the constant remainder coefficient. The four field components follow by canonical differentiation.",
+      "definitions": "The cotangent change preserves the canonical one-form and makes the discriminant four times the new normal coordinate. The first Hamiltonian is half the momentum product plus the linear remainder coefficient.",
+      "dependencies": "The signs and quadratic terms of both integrals are given on page twenty-seven and the rational potential is that of page thirty-four.",
+      "hypotheses": "Hamiltonian time is the original time. The rational coefficients are evaluated at the transformed configuration with nonzero determinant.",
+      "nonvacuity": "Every quadruple of real transformed phase coordinates has an inverse in the original variables, in particular every phase point on the contact curve.",
+      "quantifiers": "The coordinate change and the first integrals apply at every real point where the rational potential is defined.",
+      "scope_and_credit": "The source authors give the Hamiltonian and both integrals. The frozen change of coordinates writes their original dynamics in regular variables.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conditions include contact points over zero eigenvalues, zero momenta and continuation into the side with nonreal eigenvalues.",
+      "clause": "local_germ_and_levels",
+      "conclusion": "Every local solution with the same initial phase point agrees as a germ. Both integrals equal their values at the contact point on a neighborhood.",
+      "definitions": "The local solution uses an open two-sided time interval. Equality of germs means agreement in some neighborhood of the contact time.",
+      "dependencies": "The agreement and conservation predicates refer to the local real Hamiltonian flow of the two integrals defined by the source.",
+      "hypotheses": "The normal configuration coordinate is zero at the initial time. The solution equation retains the domain of the rational potential throughout the interval.",
+      "nonvacuity": "The determinant at the contact point is strictly positive, so the rational Hamiltonian field is smooth near every initial point under discussion.",
+      "quantifiers": "For every real time, repeated-root coordinate and two real momenta there is a phase path through the required initial point.",
+      "scope_and_credit": "This is the initial-value and conservation part of the frozen formulation of the source authors’ contact question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The left trajectory may lie on the boundary. Any competing extension matching the left germ has the same contact phase value by continuity.",
+      "clause": "incoming_continuation",
+      "conclusion": "An extension solves the same equation on both sides, conserves both levels, and agrees with the incoming path near the endpoint. All other such local extensions agree as two-sided germs.",
+      "definitions": "The left time filter expresses approach from earlier times and the limit is on the configuration pair. Left germ agreement concerns the full phase path.",
+      "dependencies": "The momentum derivatives depend only on configuration and are bounded near the limiting regular configuration. This accounts for the absence of a separate assumption about limiting momenta.",
+      "hypotheses": "The incoming path solves the regular Hamiltonian equation with nonnegative normal coordinate on the left interval. Only a configuration limit on the curve is assumed.",
+      "nonvacuity": "The transverse branch with decreasing normal coordinate gives an incoming tail on the real side. The determinant at its limit is nonzero.",
+      "quantifiers": "For every finite time, every positive left interval radius and every repeated-root coordinate, the condition is tested on each incoming phase path.",
+      "scope_and_credit": "The second sentence of Problem Twenty-Five addresses such hits. The frozen target uses the original time and the original Hamilton equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both signs of time increment occur in the limit. The stationary alternative is a separate condition on the full phase path.",
+      "clause": "leading_term_crossing_and_transverse",
+      "conclusion": "The transverse order is one with coefficient half that momentum. For any displayed order, parity and the coefficient sign yield the stated sides because the original discriminant is four times the normal coordinate.",
+      "definitions": "The punctured two-sided ratio is equivalent to the displayed expansion with a little oh remainder. Its real coefficient is required to be nonzero.",
+      "dependencies": "The original discriminant is the companion characteristic discriminant. The normal velocity follows from the second configuration component of the frozen field.",
+      "hypotheses": "The normal coordinate vanishes at contact, and a nonzero first momentum is precisely a nonzero normal velocity.",
+      "nonvacuity": "At every contact position the first momentum can be chosen nonzero, and any nonzero leading coefficient controls the eventual sign of the ratio.",
+      "quantifiers": "The contact law is evaluated at each initial phase point, with the transverse alternative applying to every nonzero first momentum.",
+      "scope_and_credit": "The side reading applies to the exact curve in the authors’ question. The transverse formula is an obligation of the proposed classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index two makes the power zero, even when the second momentum is zero. For higher indices this coefficient branch requires nonzero second momentum.",
+      "clause": "least_derivative_and_general_coefficient",
+      "conclusion": "The first nonzero derivative index gives the contact order, with the negative signed coefficient divided by twice the index factorial and multiplied by the indicated power of half the second momentum.",
+      "definitions": "The scalar rational function is the publication’s quotient of the sextic by the quadratic. The Lean iterated derivative is taken at the contact eigenvalue.",
+      "dependencies": "The boundary value of the linear remainder is the first derivative of the scalar quotient. The frozen canonical field gives normal acceleration as minus half its tangential partial derivative.",
+      "hypotheses": "The minimality clause gives zero derivatives at all smaller indices starting at two. The coefficient branch requires index two or nonzero second momentum.",
+      "nonvacuity": "Subtracting the quadratic denominator times the affine Taylor polynomial leaves a monic sextic. Vanishing through order six would contradict its degree. The coefficient branch is nonzero under its guard.",
+      "quantifiers": "For every contact point with zero first momentum, the least qualifying natural index belongs to the inclusive range from two through six.",
+      "scope_and_credit": "The mathematical data come from the authors’ potential. The derivative bound and coefficient are proof obligations for the frozen answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial velocities and normal acceleration vanish. The tangential acceleration may generate a quartic normal term from these initial data.",
+      "clause": "quartic_contact",
+      "conclusion": "The normal leading coefficient is positive and the contact is fourth order. The phase path therefore occupies the real side on both sides of the contact time.",
+      "definitions": "The frozen fourth-order coefficient is the square of the third scalar derivative divided by five hundred seventy-six.",
+      "dependencies": "The normal partial derivative of the linear remainder at the curve is one sixth of the scalar third derivative. The original canonical clock fixes the normalization.",
+      "hypotheses": "The second derivative of the scalar quotient vanishes and the third derivative is nonzero by the parent branch.",
+      "nonvacuity": "The numerator of the coefficient is strictly positive under the nonzero third derivative hypothesis, so the leading term has the claimed order.",
+      "quantifiers": "The branch applies to every contact phase point with both momenta zero and least qualifying derivative index three.",
+      "scope_and_credit": "The source authors posed the contact question. The quartic case is part of the proposed classification for that question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The stated alternative is conditional and includes the possible index values four, five and six under their minimality conditions.",
+      "clause": "stationary_contact",
+      "conclusion": "The entire phase germ is constant. There is no nonzero normal leading term assigned to the stationary branch.",
+      "definitions": "Stationarity is equality of the full phase path with its contact value on a neighborhood of the contact time.",
+      "dependencies": "The frozen field has zero position velocities at zero momenta. At the curve its momentum derivatives depend on the second and third scalar derivatives.",
+      "hypotheses": "Minimality of the selected index gives vanishing second and third derivatives of the rational function at the contact value.",
+      "nonvacuity": "At zero momenta and with both potential partial derivatives vanishing, the constant path satisfies the equation at the regular rational phase point.",
+      "quantifiers": "This branch applies to each contact phase point with both momenta zero and least qualifying index at least four.",
+      "scope_and_credit": "This is the stationary part of the frozen answer to the independent contact question posed by the three authors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "34ff54fee0b24f4ad78479bd8f502271f2a1120ae7a7b195370437891b729fb4",
+  "repository": "lean4human/L4H-20261212-022509-8854-TwoComponentCamassaHolmDiscriminantContact",
+  "reviewer_operation": "site-review-pnIeWqb7h0OlvpG3Ah1GZLV9x_iq6ldvBWU72ZZ-ZcA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second sentence of Problem Twenty-Five on page thirty-four independently asks what happens at the discriminant for the real two-component Camassa–Holm reduction. The frozen proposition retains the authors’ sextic potential and original Hamiltonian clock and handles every contact initial point and every finite forward approach with a limiting configuration. It asserts unique continuation, conservation and the exhaustive local contact alternatives. The first sentence of Problem Twenty-Five separately asks about the whole system’s singularities and bifurcations. The explicit contact laws are obligations of the frozen proposition, with the original question and its Hamiltonian data credited to the authors.",
+  "source_digest": "ce33729b36f4b7411464949ade05ed57cbfb372a126b99373f31e589fc05c9ab",
+  "target_id": "proposition"
+}
